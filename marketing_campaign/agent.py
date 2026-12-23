@@ -11,7 +11,9 @@ except ImportError:
 
 from google.adk.agents import LlmAgent, SequentialAgent
 from google.adk.tools import google_search_tool 
-from marketing_campaign.instructions import (MARKET_RESEARCH_INSTRUCTION)
+from marketing_campaign.instructions import (
+    MARKET_RESEARCH_INSTRUCTION,
+    CAMPAIGN_ORCHESTRATOR_INSTRUCTION)
 
 market_research_agent = LlmAgent(
     name = "Market Researcher",
@@ -19,6 +21,17 @@ market_research_agent = LlmAgent(
     instructions = MARKET_RESEARCH_INSTRUCTION,
     tools = [google_search_tool],
     output_key="market_research_summary"
-    
+
 
 )
+
+
+campaign_orchestrator = SequentialAgent(
+    name = "Marketing Campaign Orchestrator",
+    description ="CAMPAIGN_ORCHESTRATOR_INSTRUCTION",
+    sub_agents = [
+        market_research_agent
+    ]
+)
+
+root_agent = campaign_orchestrator
