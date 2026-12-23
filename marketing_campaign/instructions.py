@@ -10,9 +10,10 @@ Process:
    input) to identify key research areas (e.g., target audience,
    market size, competitor analysis, current trends).
 
-2. Use the available Google Search tool to gather relevant
-   information for each research area. Prioritize recent and
-   authoritative sources.
+2. If a search tool is available, use it to gather relevant
+   information for each research area (prioritizing recent and
+   authoritative sources); otherwise, draw on your knowledge of
+   the market, competitors, and current trends.
 
 3. Synthesize the search results into a concise summary of
    key market insights and target audience information.

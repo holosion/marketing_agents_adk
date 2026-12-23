@@ -3,30 +3,30 @@ try:
     from dotenv import load_dotenv
     load_dotenv(os.path.join(os.path.dirname(__file__), ".env"), override=True)
 
-    MODEL_NAME = os.environ.get("GOOGLE_GENAI_MODEL","gemini-2.5-flash")
+    MODEL_NAME = os.environ.get("GOOGLE_GENAI_MODEL","gemini-3.5-flash-lite")
 
 except ImportError:
     print("warning: python-dotenv is not installed. please ensure that the api key is set")
-    MODEL_NAME = "gemini-2.5-flash"
+    MODEL_NAME = "gemini-3.5-flash-lite"
 
 from google.adk.agents import LlmAgent, SequentialAgent
+from google.adk.models.google_llm import Gemini
 from google.adk.tools import google_search
+from google.genai import types
 from marketing_campaign.instructions import (
     MARKET_RESEARCH_INSTRUCTION,
     CAMPAIGN_ORCHESTRATOR_INSTRUCTION)
 
 market_research_agent = LlmAgent(
     name = "Market_Researcher",
-    model = MODEL_NAME,
+    model = Gemini(
+        model=MODEL_NAME,
+        retry_options=types.HttpRetryOptions(initial_delay=5, attempts=3),
+    ),
     instruction = MARKET_RESEARCH_INSTRUCTION,
-    tools = [google_search],
+    # google_search grounding requires billing / Search Grounding quota on the Gemini API
+    # tools = [google_search],
     output_key="market_research_summary",
-    retry_config={
-        "max_attempts": 5,
-        "initial_delay": 2.0,
-        "max_delay": 30.0,
-        "backoff_factor": 2.0,
-    },
 )
 
 
