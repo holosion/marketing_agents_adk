@@ -1,7 +1,7 @@
 import os
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
     MODEL_NAME = os.environ.get("GOOGLE_GENAI_MODEL","gemini-2.0-flash")
 
@@ -10,16 +10,16 @@ except ImportError:
     MODEL_NAME = "gemini-2.0-flash"
 
 from google.adk.agents import LlmAgent, SequentialAgent
-from google.adk.tools import google_search_tool 
+from google.adk.tools import google_search
 from marketing_campaign.instructions import (
     MARKET_RESEARCH_INSTRUCTION,
     CAMPAIGN_ORCHESTRATOR_INSTRUCTION)
 
 market_research_agent = LlmAgent(
-    name = "Market Researcher",
+    name = "Market_Researcher",
     model = MODEL_NAME,
-    instructions = MARKET_RESEARCH_INSTRUCTION,
-    tools = [google_search_tool],
+    instruction = MARKET_RESEARCH_INSTRUCTION,
+    tools = [google_search],
     output_key="market_research_summary"
 
 
@@ -27,8 +27,8 @@ market_research_agent = LlmAgent(
 
 
 campaign_orchestrator = SequentialAgent(
-    name = "Marketing Campaign Orchestrator",
-    description ="CAMPAIGN_ORCHESTRATOR_INSTRUCTION",
+    name = "marketing_campaign_orchestrator",
+    description = CAMPAIGN_ORCHESTRATOR_INSTRUCTION,
     sub_agents = [
         market_research_agent
     ]
