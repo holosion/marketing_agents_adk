@@ -16,7 +16,8 @@ from google.genai import types
 from marketing_campaign.instructions import (
     MARKET_RESEARCH_INSTRUCTION,
     CAMPAIGN_ORCHESTRATOR_INSTRUCTION,
-    MESSAGING_STRATEGIST_INSTRUCTION)
+    MESSAGING_STRATEGIST_INSTRUCTION,
+    AD_COPY_WRITER_INSTRUCTION)
 
 market_research_agent = LlmAgent(
     name = "Market_Researcher",
@@ -38,10 +39,18 @@ message_strategist_agent =LlmAgent(
     ),
     instruction = MESSAGING_STRATEGIST_INSTRUCTION,
     output_key="key_messaging",
-    
-    
 
+)
 
+ad_copy_writer_agent = LlmAgent(
+    name = "ad_copy_writer",
+    model = Gemini(
+        model = MODEL_NAME,
+        retry_options = types.HttpRetryOptions(initial_delay=5, attempts=3),
+
+    ),
+    instruction = AD_COPY_WRITER_INSTRUCTION,
+    output_key = "ad_copy_variations",
 )
 
 
@@ -49,7 +58,9 @@ campaign_orchestrator = SequentialAgent(
     name = "marketing_campaign_orchestrator",
     description = CAMPAIGN_ORCHESTRATOR_INSTRUCTION,
     sub_agents = [
-        market_research_agent
+        market_research_agent,
+        message_strategist_agent,
+        ad_copy_writer_agent,
     ]
 )
 
