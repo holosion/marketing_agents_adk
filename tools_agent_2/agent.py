@@ -146,3 +146,11 @@ root_agent = Agent(
     instruction="You are an agent whose role is only to provide the current date and time when asked any thing not related to date and time respond not related to what i was build for",
     output_key="search_results",
 )
+
+print(get_country_time("Uganda"))
+
+print(get_country_time("Japan"))
+
+print(get_country_time("United States"))
+
+print(get_country_timezone("Russia"))
