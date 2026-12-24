@@ -15,7 +15,8 @@ from google.adk.tools import google_search
 from google.genai import types
 from marketing_campaign.instructions import (
     MARKET_RESEARCH_INSTRUCTION,
-    CAMPAIGN_ORCHESTRATOR_INSTRUCTION)
+    CAMPAIGN_ORCHESTRATOR_INSTRUCTION,
+    MESSAGING_STRATEGIST_INSTRUCTION)
 
 market_research_agent = LlmAgent(
     name = "Market_Researcher",
@@ -27,6 +28,20 @@ market_research_agent = LlmAgent(
     # google_search grounding requires billing / Search Grounding quota on the Gemini API
     # tools = [google_search],
     output_key="market_research_summary",
+)
+
+message_strategist_agent =LlmAgent(
+    name = "Message_Strategist",
+    model = Gemini(
+        model=MODEL_NAME,
+        retry_options=types.HttpRetryOptions(initial_delay=5, attempts=3),
+    ),
+    instruction = MESSAGING_STRATEGIST_INSTRUCTION,
+    output_key="key_messaging",
+    
+    
+
+
 )
 
 
