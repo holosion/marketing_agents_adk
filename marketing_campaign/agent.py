@@ -66,7 +66,15 @@ visual_suggester_agent = LlmAgent(
     output_key = "visual_suggestions",
 )
 
-
+formatter_agent = LlmAgent(
+    name = "formatter_agent",
+    model = Gemini(
+        model = MODEL_NAME,
+        retry_options = types.HttpRetryOptions(initial_delay=5, attempts=3),
+    ),
+    instruction = FORMATTER_INSTRUCTION,
+    output_key = "formatted_output",
+)
 
 
 
@@ -78,6 +86,7 @@ campaign_orchestrator = SequentialAgent(
         message_strategist_agent,
         ad_copy_writer_agent,
         visual_suggester_agent,
+        formatter_agent,
     ]
 )
 
