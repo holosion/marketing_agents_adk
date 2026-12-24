@@ -17,7 +17,9 @@ from marketing_campaign.instructions import (
     MARKET_RESEARCH_INSTRUCTION,
     CAMPAIGN_ORCHESTRATOR_INSTRUCTION,
     MESSAGING_STRATEGIST_INSTRUCTION,
-    AD_COPY_WRITER_INSTRUCTION)
+    AD_COPY_WRITER_INSTRUCTION,
+    VISUAL_SUGGESTER_INSTRUCTION,
+    FORMATTER_INSTRUCTION,)
 
 market_research_agent = LlmAgent(
     name = "Market_Researcher",
@@ -53,6 +55,20 @@ ad_copy_writer_agent = LlmAgent(
     output_key = "ad_copy_variations",
 )
 
+visual_suggester_agent = LlmAgent(
+    name = "visual_suggester_agent",
+    model = Gemini(
+        model = MODEL_NAME,
+        retry_options = types.HttpRetryOptions(initial_delay=5, attempts=3),
+
+    ),
+    instruction = VISUAL_SUGGESTER_INSTRUCTION,
+    output_key = "visual_suggestions",
+)
+
+
+
+
 
 campaign_orchestrator = SequentialAgent(
     name = "marketing_campaign_orchestrator",
@@ -61,6 +77,7 @@ campaign_orchestrator = SequentialAgent(
         market_research_agent,
         message_strategist_agent,
         ad_copy_writer_agent,
+        visual_suggester_agent,
     ]
 )
 
